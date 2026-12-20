@@ -36,8 +36,7 @@ services:
 
   # Sitio de ejemplo del enunciado (home -> page1/page2 -> page3/page4). Dentro de Docker: http://testsite/
   testsite:
-    image: nginx:alpine
-    volumes: [./testsite:/usr/share/nginx/html:ro]
+    build: ./testsite
 
 volumes:
   mongo-data:
