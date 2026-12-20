@@ -31,6 +31,8 @@ services:
         VITE_AUTH0_CLIENT_ID: ${AUTH0_CLIENT_ID:-}
         VITE_AUTH0_AUDIENCE: ${AUTH0_AUDIENCE:-}
     expose: ["80"]
+    # Coolify: el proxy (Traefik) llega al frontend por la red compartida "coolify" (requiere "Connect to Predefined Network").
+    labels: ["traefik.docker.network=coolify"]
     depends_on: [admin-api, search-api]
 
   # Sitio de ejemplo del enunciado (home -> page1/page2 -> page3/page4). Dentro de Docker: http://testsite/
