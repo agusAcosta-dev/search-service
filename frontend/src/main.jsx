@@ -11,7 +11,15 @@ const audience = import.meta.env.VITE_AUTH0_AUDIENCE;
 function WithAuth0() {
   const { isLoading, isAuthenticated, loginWithRedirect, logout, user, getAccessTokenSilently, error } = useAuth0();
   if (isLoading) return <p className="center">Cargando…</p>;
-  if (error) return <p className="center error">Error de login: {error.message}</p>;
+  if (error) {
+    return (
+      <div className="center">
+        <p className="error">Error de login: {error.message}</p>
+        {/* la URL vieja (?code/&state/?error) no se puede reusar: se limpia y se reintenta */}
+        <button onClick={() => { window.history.replaceState({}, '', '/'); loginWithRedirect(); }}>Reintentar</button>
+      </div>
+    );
+  }
   if (!isAuthenticated) {
     return (
       <div className="center login">
