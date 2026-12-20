@@ -1,0 +1,43 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes: [mongo-data:/data/db]
+
+  admin-api:
+    build: ./admin-api
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      AUTH0_DOMAIN: ${AUTH0_DOMAIN:-}
+      AUTH0_AUDIENCE: ${AUTH0_AUDIENCE:-}
+    depends_on: [mongo]
+
+  crawler:
+    build: ./crawler
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      TICK_MS: ${CRAWLER_TICK_MS:-10000}
+    depends_on: [mongo]
+
+  search-api:
+    build: ./search-api
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+    depends_on: [mongo]
+
+  # Único punto de entrada: sirve la app y reenvía /api y /search (en Coolify se le asigna el dominio).
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_AUTH0_DOMAIN: ${AUTH0_DOMAIN:-}
+        VITE_AUTH0_CLIENT_ID: ${AUTH0_CLIENT_ID:-}
+        VITE_AUTH0_AUDIENCE: ${AUTH0_AUDIENCE:-}
+    depends_on: [admin-api, search-api]
+
+  # Sitio de ejemplo del enunciado (home -> page1/page2 -> page3/page4). Dentro de Docker: http://testsite/
+  testsite:
+    image: nginx:alpine
+    volumes: [./testsite:/usr/share/nginx/html:ro]
+
+volumes:
+  mongo-data:

@@ -1,0 +1,11 @@
+{
+  "name": "admin-api",
+  "private": true,
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-oauth2-jwt-bearer": "^1.6.0",
+    "mongodb": "^6.10.0"
+  }
+}

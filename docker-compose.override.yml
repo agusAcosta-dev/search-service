@@ -1,0 +1,10 @@
+# Solo para desarrollo local (docker compose lo carga solo). Coolify usa únicamente docker-compose.yml.
+services:
+  admin-api:
+    ports: ["4000:4000"]
+  search-api:
+    ports: ["4001:4001"]
+  frontend:
+    ports: ["8080:80"]
+  testsite:
+    ports: ["8081:80"]
