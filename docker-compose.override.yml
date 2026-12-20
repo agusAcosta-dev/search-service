@@ -1,10 +1,21 @@
 # Solo para desarrollo local (docker compose lo carga solo). Coolify usa únicamente docker-compose.yml.
+# En local se levanta un Mongo propio; en Coolify se usa el MongoDB del workspace vía MONGO_URL.
 services:
+  mongo:
+    image: mongo:7
+    volumes: [mongo-data:/data/db]
   admin-api:
+    depends_on: [mongo]
     ports: ["4000:4000"]
+  crawler:
+    depends_on: [mongo]
   search-api:
+    depends_on: [mongo]
     ports: ["4001:4001"]
   frontend:
     ports: ["8080:80"]
   testsite:
     ports: ["8081:80"]
+
+volumes:
+  mongo-data:

@@ -84,7 +84,7 @@ docker compose up -d --build
 
 1. Subir el proyecto a un repositorio Git (GitHub).
 2. En Coolify: *New Resource → Docker Compose* (desde el repositorio), con el archivo `docker-compose.yml`. El archivo `docker-compose.override.yml` solo publica puertos en local y Coolify lo ignora.
-3. Asignarle un dominio **solo al servicio `frontend`** (puerto 80), por ejemplo `https://search.midominio.com`. El resto queda en la red interna.
+3. Cargar `MONGO_URL` con la URL **interna** del MongoDB del workspace y activar *Connect to Predefined Network* (Advanced). Asignarle un dominio **solo al servicio `frontend`** (puerto 80), por ejemplo `https://search.midominio.com`. El resto queda en la red interna.
 4. Cargar las variables `AUTH0_DOMAIN`, `AUTH0_CLIENT_ID` y `AUTH0_AUDIENCE` en *Environment Variables* y desplegar.
 5. En Auth0, agregar el dominio de producción a Allowed Callback URLs, Logout URLs y Web Origins (separado por coma de `http://localhost:8080`).
 
